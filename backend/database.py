@@ -7,6 +7,8 @@ audit trail of the calls made to Hindsight.
 import json
 import sqlite3
 import uuid
+import hashlib
+import secrets
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -15,6 +17,13 @@ from .config import get_settings
 from .models import FORMATS, METRICS, PLATFORMS
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS businesses (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     bank_key TEXT NOT NULL UNIQUE,
@@ -24,7 +33,8 @@ CREATE TABLE IF NOT EXISTS businesses (
     audience TEXT DEFAULT '',
     platforms TEXT DEFAULT '',
     goals TEXT DEFAULT '',
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    owner_user_id INTEGER REFERENCES users(id) ON DELETE CASCADE
 );
 CREATE TABLE IF NOT EXISTS posts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -112,6 +122,9 @@ def connect(db_path: str | None = None):
 def init_db(db_path: str | None = None) -> None:
     with connect(db_path) as conn:
         conn.executescript(SCHEMA)
+        columns = {r[1] for r in conn.execute("PRAGMA table_info(businesses)")}
+        if "owner_user_id" not in columns:
+            conn.execute("ALTER TABLE businesses ADD COLUMN owner_user_id INTEGER REFERENCES users(id) ON DELETE CASCADE")
 
 
 def _query(sql: str, params: tuple = ()) -> list[dict]:
@@ -122,6 +135,51 @@ def _query(sql: str, params: tuple = ()) -> list[dict]:
 def _execute(sql: str, params: tuple = ()) -> int:
     with connect() as conn:
         return conn.execute(sql, params).lastrowid
+
+
+
+
+# ---------------- authentication ----------------
+def _password_hash(password: str, salt: bytes | None = None) -> str:
+    salt = salt or secrets.token_bytes(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 310_000)
+    return f"{salt.hex()}${digest.hex()}"
+
+
+def register_user(name: str, email: str, password: str) -> int:
+    name, email = name.strip(), email.strip().lower()
+    if len(name) < 2:
+        raise ValueError("Enter your name (at least 2 characters).")
+    if "@" not in email or "." not in email.rsplit("@", 1)[-1]:
+        raise ValueError("Enter a valid email address.")
+    if len(password) < 8:
+        raise ValueError("Password must contain at least 8 characters.")
+    try:
+        with connect() as conn:
+            user_id = conn.execute(
+                "INSERT INTO users (name,email,password_hash,created_at) VALUES (?,?,?,?)",
+                (name[:100], email, _password_hash(password), now())
+            ).lastrowid
+            # Existing local workspaces belong to the first account created during upgrade.
+            if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1:
+                conn.execute("UPDATE businesses SET owner_user_id=? WHERE owner_user_id IS NULL", (user_id,))
+            return user_id
+    except sqlite3.IntegrityError:
+        raise ValueError("An account with this email already exists. Please log in.") from None
+
+
+def authenticate_user(email: str, password: str) -> dict | None:
+    rows = _query("SELECT * FROM users WHERE email=? COLLATE NOCASE", (email.strip(),))
+    if not rows:
+        return None
+    user = rows[0]
+    try:
+        salt_hex, _ = user["password_hash"].split("$", 1)
+        if secrets.compare_digest(_password_hash(password, bytes.fromhex(salt_hex)), user["password_hash"]):
+            return {"id": user["id"], "name": user["name"], "email": user["email"]}
+    except (ValueError, TypeError):
+        return None
+    return None
 
 
 # ---------------- businesses ----------------
@@ -141,15 +199,15 @@ def _clean_profile(p: dict) -> dict:
     }
 
 
-def create_business(profile: dict) -> int:
+def create_business(profile: dict, owner_user_id: int | None = None) -> int:
     p = _clean_profile(profile)
     # A random key (not the row id) names the Hindsight bank, so a re-created
     # database can never pick up another business's old memories.
     return _execute(
-        "INSERT INTO businesses (bank_key,name,industry,description,audience,platforms,goals,created_at)"
-        " VALUES (?,?,?,?,?,?,?,?)",
+        "INSERT INTO businesses (bank_key,name,industry,description,audience,platforms,goals,created_at,owner_user_id)"
+        " VALUES (?,?,?,?,?,?,?,?,?)",
         (uuid.uuid4().hex[:16], p["name"], p["industry"], p["description"],
-         p["audience"], p["platforms"], p["goals"], now()))
+         p["audience"], p["platforms"], p["goals"], now(), owner_user_id))
 
 
 def update_business(business_id: int, profile: dict) -> None:
@@ -162,8 +220,10 @@ def delete_business(business_id: int) -> None:
     _execute("DELETE FROM businesses WHERE id=?", (business_id,))
 
 
-def list_businesses() -> list[dict]:
-    return _query("SELECT * FROM businesses ORDER BY id")
+def list_businesses(user_id: int | None = None) -> list[dict]:
+    if user_id is None:
+        return _query("SELECT * FROM businesses ORDER BY id")
+    return _query("SELECT * FROM businesses WHERE owner_user_id=? OR owner_user_id IS NULL ORDER BY id", (user_id,))
 
 
 def get_business(business_id: int) -> dict | None:

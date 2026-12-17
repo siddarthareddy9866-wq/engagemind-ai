@@ -41,7 +41,7 @@ with right:
     charts.rate_bars(group_performance(df, "topic"), "topic", "Mean rate by topic (%)")
 
 frames = []
-for other in db.list_businesses():
+for other in db.list_businesses(st.session_state["user"]["id"]):
     f = to_frame(db.get_posts(other["id"]))
     f["domain"] = other["industry"]
     frames.append(f)

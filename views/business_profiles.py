@@ -35,7 +35,7 @@ new_tab, edit_tab = st.tabs(["Create a business", "Edit selected workspace"])
 with new_tab:
     if data := profile_form("create"):
         try:
-            st.session_state["switch_to"] = db.create_business(data)
+            st.session_state["switch_to"] = db.create_business(data, st.session_state["user"]["id"])
             st.session_state["flash"] = "Business created. It is now the selected workspace."
             st.rerun()
         except ValueError as exc:
