@@ -1,0 +1,66 @@
+business,posted_date,platform,content_format,topic,caption,likes,comments,shares,reach,impressions
+tech,2026-09-15,Instagram,Image,Product announcement,Dark mode has landed,100,9,12,3105,4479
+tech,2026-09-21,LinkedIn,Image,Promotion,Upgrade today and save,90,12,12,5664,8729
+tech,2026-09-26,Instagram,Image,Product announcement,NimbusStack 2.0 is here,87,10,10,2507,3963
+tech,2026-10-01,LinkedIn,Image,Product announcement,New: Slack alerts,98,12,14,3957,5163
+tech,2026-10-07,Instagram,Video,Tutorial,Set your first alert in 45 seconds,206,33,37,3366,5345
+tech,2026-10-13,LinkedIn,Video,Tutorial,"Debugging a slow API, live",185,22,34,4300,6658
+tech,2026-10-18,Instagram,Video,Tutorial,Add monitoring to a Flask app in 60 seconds,244,37,26,4162,5213
+tech,2026-10-23,LinkedIn,Image,Promotion,40% off Pro this week only,66,12,15,3570,4716
+tech,2026-10-29,Instagram,Image,Product announcement,Introducing team workspaces,161,20,24,4914,6114
+tech,2026-11-04,LinkedIn,Carousel,Educational,How HTTP caching actually works,255,38,28,3387,4863
+tech,2026-11-09,Instagram,Carousel,Educational,"Reading a stack trace, step by step",428,43,63,5575,8894
+tech,2026-11-14,LinkedIn,Image,Promotion,"Refer a friend, get a month free",118,13,17,6442,9636
+tech,2026-11-20,Instagram,Video,Tutorial,Trace a memory leak quickly,84,7,11,1658,2106
+tech,2026-11-26,LinkedIn,Carousel,Educational,A beginner's map of cloud monitoring,225,33,46,2928,3647
+tech,2026-12-01,Instagram,Image,Promotion,Year-end offer ends Friday,78,14,13,5289,6713
+tech,2026-12-06,LinkedIn,Carousel,Educational,5 logging mistakes that hide real bugs,229,34,48,3220,4324
+tech,2026-12-12,Instagram,Carousel,Educational,Status codes every developer should know,358,42,88,5980,8248
+education,2026-09-15,Instagram,Text,Exam update,Syllabus change you should know,263,24,51,5732,8350
+education,2026-09-21,LinkedIn,Video,Success story,Meet our scholarship learners,428,69,64,5598,7177
+education,2026-09-27,Instagram,Image,Course offer,Early-bird fee ends soon,43,9,11,2495,3165
+education,2026-10-03,LinkedIn,Video,Success story,A topper's daily timetable,429,56,48,5300,7586
+education,2026-10-08,Instagram,Video,Success story,How Aanya improved her mock scores,459,48,68,6434,7867
+education,2026-10-14,LinkedIn,Image,Course offer,Admissions open for the new batch,133,19,22,5544,6655
+education,2026-10-20,Instagram,Carousel,Study tips,Plan your mock-test week,294,50,43,4173,4908
+education,2026-10-26,LinkedIn,Text,Exam update,Admit card checklist,285,27,46,5847,6906
+education,2026-11-01,Instagram,Video,Success story,From average to confident in maths,445,44,72,5563,7774
+education,2026-11-07,LinkedIn,Image,Course offer,Crash course registrations open,63,10,16,3371,5286
+education,2026-11-13,Instagram,Image,Course offer,Free demo class this Sunday,62,8,12,2847,3752
+education,2026-11-19,LinkedIn,Text,Exam update,Result day guidance,219,23,23,5439,6306
+education,2026-11-24,Instagram,Carousel,Study tips,How to revise a chapter in one evening,320,33,34,5737,8227
+education,2026-11-30,LinkedIn,Carousel,Study tips,The 25-minute focus method,153,14,21,3075,4248
+education,2026-12-06,Instagram,Text,Exam update,Entrance exam dates announced,155,16,18,3481,5469
+education,2026-12-12,LinkedIn,Carousel,Study tips,Mistake notebook: how to start,374,41,61,5877,7835
+food,2026-09-15,Instagram,Carousel,Guest moments,Regulars and their usual order,106,11,17,2095,2807
+food,2026-09-21,Instagram,Video,Behind the kitchen,Grinding today's masala,272,46,30,3481,5269
+food,2026-09-27,Instagram,Carousel,Guest moments,Your photos from our courtyard,249,39,45,5708,6602
+food,2026-10-03,Instagram,Image,New dish,Say hello to mango sheera,117,20,15,1964,2688
+food,2026-10-08,Instagram,Image,Offer,Flat 15% off on weekday lunch,81,14,10,2951,3397
+food,2026-10-14,Instagram,Image,Offer,Family combo this week,87,14,15,4398,5895
+food,2026-10-20,Instagram,Image,Offer,Happy hour thalis,149,19,19,5752,7178
+food,2026-10-26,Instagram,Video,Behind the kitchen,Watch our dosa batter rest overnight,131,19,28,1679,1974
+food,2026-11-01,Instagram,Image,New dish,Weekend special: stuffed kulcha,278,51,50,5985,7036
+food,2026-11-07,Instagram,Carousel,Guest moments,Sunday family lunches,240,26,43,5360,7793
+food,2026-11-13,Instagram,Carousel,Guest moments,Birthday tables we loved,158,29,30,3126,4409
+food,2026-11-19,Instagram,Image,New dish,Our winter saag is back,79,10,14,1525,2113
+food,2026-11-24,Instagram,Image,New dish,New on the menu: kokum cooler,141,22,19,3336,4431
+food,2026-11-30,Instagram,Image,Offer,Free dessert on orders above 999,132,16,27,6487,7672
+food,2026-12-06,Instagram,Video,Behind the kitchen,Tandoor roti in 20 seconds,429,59,48,4954,6896
+food,2026-12-12,Instagram,Video,Behind the kitchen,Friday biryani dum opening,335,65,81,5344,8260
+fashion,2026-09-15,Instagram,Image,New collection,Festive weaves are live,106,17,13,2145,2739
+fashion,2026-09-21,LinkedIn,Carousel,Styling ideas,Office to evening in two changes,203,22,38,2925,3711
+fashion,2026-09-27,Instagram,Carousel,Styling ideas,Capsule wardrobe basics,289,49,31,5202,7467
+fashion,2026-10-03,LinkedIn,Video,Maker stories,A day with our weaver in Maheshwar,153,17,17,3466,5514
+fashion,2026-10-08,Instagram,Video,Maker stories,How natural dye is made,152,22,24,2523,2912
+fashion,2026-10-14,LinkedIn,Image,Sale,48-hour flash sale,49,7,6,1816,2118
+fashion,2026-10-20,Instagram,Image,New collection,Meet our linen co-ords,192,19,22,4224,5444
+fashion,2026-10-26,LinkedIn,Carousel,Styling ideas,"One kurta, three ways",119,13,16,1526,1825
+fashion,2026-11-01,Instagram,Video,Maker stories,Why small batches,366,48,69,5786,7056
+fashion,2026-11-07,LinkedIn,Image,Sale,"Buy two, save more",73,14,17,3139,4855
+fashion,2026-11-13,Instagram,Video,Maker stories,Stitching a jacket from start to finish,58,11,13,1403,1873
+fashion,2026-11-19,LinkedIn,Image,Sale,End of season sale,63,10,7,3232,4985
+fashion,2026-11-24,Instagram,Image,New collection,Earth tones for December,173,29,29,5055,6507
+fashion,2026-11-30,LinkedIn,Carousel,Styling ideas,Layering handloom for winter,163,25,26,3064,3908
+fashion,2026-12-06,Instagram,Image,New collection,The indigo edit drops today,89,10,17,1768,2351
+fashion,2026-12-12,LinkedIn,Image,Sale,Clearance rail is open,109,10,24,5592,7088
